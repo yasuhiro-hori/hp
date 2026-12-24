@@ -190,8 +190,21 @@ const hiringFlow = [
                 </div>
 
                 <div class="bp-form-group">
-                    <label for="r-portfolio">ポートフォリオ / 経歴（URL等）</label>
-                    <textarea id="r-portfolio" name="portfolio" rows="4" placeholder="GitHubのURLや経歴を簡単にご記入ください"></textarea>
+                    <label for="r-github">GitHubのURL（任意）</label>
+                    <input
+                        id="r-github"
+                        type="url"
+                        name="github"
+                        placeholder="https://github.com/username"
+                        pattern="https://(www\.)?github\.com/.+"
+                        title="https://github.com/ で始まるURLを入力してください"
+                    />
+                </div>
+
+                <div class="bp-form-group">
+                    <label for="r-message">自由記入欄（任意）</label>
+                    <textarea id="r-message" name="message" rows="4" placeholder="経歴の概要、志望動機、ご質問などをご自由にご記入ください" aria-describedby="r-message-note"></textarea>
+                    <p id="r-message-note" class="r-field-note">※ 職務経歴書などのリンクは記載不要です。ご応募後のやりとりの中でお送りください。</p>
                 </div>
 
                 <input type="text" name="_gotcha" style="display:none" />
@@ -212,6 +225,14 @@ const hiringFlow = [
 
 <style>
     .hl { color: var(--bp-blue); }
+
+    .r-field-note {
+        font-family: var(--font-sans),serif;
+        font-size: 12px;
+        line-height: 1.7;
+        color: var(--bp-ink-soft);
+        margin: 8px 0 0;
+    }
 
     .recruit-hero { padding-top: 64px; padding-bottom: 56px; }
     .r-hero {
